@@ -10,7 +10,7 @@ import lombok.*;
 @Builder
 public class SelfUpdate {
     @Size(min = 3, max = 50)
-    String username;   // เว้น null/ว่าง = ไม่แก้
+    String username;
 
     @Size(min = 6, max = 200)
     String password;

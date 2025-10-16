@@ -17,7 +17,7 @@ public class UserUpdateRequest {
     String username;
 
     @Size(min = 6, max = 200)
-    String password; // อนุญาตเป็น null/ว่าง = ไม่เปลี่ยนรหัสผ่าน
+    String password;
 
     boolean enabled;
 
