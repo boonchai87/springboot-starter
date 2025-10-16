@@ -1,0 +1,34 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: html_head}"></head>
+<body>
+<div th:replace="~{fragments/nav :: nav}"></div>
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Users</h3>
+      <a class="btn btn-primary" href="/admin/users/new">+ New</a>
+    </div>
+    <table class="table table-bordered table-hover">
+      <thead><tr><th>ID</th><th>Username</th><th>Enabled</th><th>Roles</th><th style="width: 220px;">Actions</th></tr></thead>
+      <tbody>
+      <tr th:each="u: ${users}">
+        <td th:text="${u.id}">1</td>
+        <td th:text="${u.username}">admin</td>
+        <td><span th:text="${u.enabled} ? 'Yes' : 'No'">Yes</span></td>
+        <td>
+          <span class="badge text-bg-secondary me-1" th:each="r: ${u.roles}" th:text="${r.name}">ROLE_USER</span>
+        </td>
+        <td>
+          <a th:href="@{'/admin/users/edit/' + ${u.id} }" class="btn btn-sm btn-warning">Edit</a>
+          <form th:action="@{'/admin/users/delete/' + ${u.id} }" method="post" class="d-inline">
+            <button class="btn btn-sm btn-danger" type="submit" onclick="return confirm('Delete user?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+    <a href="/" class="btn btn-link">Back</a>
+  </div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: html_head"></head>
+<body class="bg-light">
+  <div th:replace="fragments/nav :: nav"></div>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="mb-3">Sign In</h4>
+            <form method="post" th:action="@{/login}">
+              <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input class="form-control" type="text" name="username" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input class="form-control" type="password" name="password" required>
+              </div>
+              <button class="btn btn-primary w-100" type="submit">Login</button>
+            </form>
+            <div th:if="${param.error}" class="text-danger mt-3">Invalid credentials</div>
+            <div th:if="${param.logout}" class="text-success mt-3">Logged out</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

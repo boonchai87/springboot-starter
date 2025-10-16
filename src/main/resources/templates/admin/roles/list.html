@@ -1,0 +1,65 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: html_head"></head>
+<body>
+<div th:replace="fragments/nav :: nav"></div>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Roles</h3>
+        <a class="btn btn-primary" href="/admin/roles/new">+ New</a>
+    </div>
+    <table class="table table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>
+                <a th:href="@{/admin/roles(sort='id', direction=${direction == 'asc' ? 'desc' : 'asc'})}" class="text-decoration-none text-dark">
+                    ID
+                    <span th:if="${sort == 'id'}" th:text="${direction == 'asc' ? '▲' : '▼'}"></span>
+                </a>
+            </th>
+            <th>
+                <a th:href="@{/admin/roles(sort='name', direction=${direction == 'asc' ? 'desc' : 'asc'})}" class="text-decoration-none text-dark">
+                    Name
+                    <span th:if="${sort == 'name'}" th:text="${direction == 'asc' ? '▲' : '▼'}"></span>
+                </a>
+            </th>
+            <th style="width: 220px;">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="role: ${roles}">
+            <td th:text="${role.id}">1</td>
+            <td th:text="${role.name}">ROLE_USER</td>
+            <td>
+                <a th:href="@{'/admin/roles/edit/' + ${role.id}}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{'/admin/roles/delete/' + ${role.id}}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-danger" type="submit" 
+                            onclick="return confirm('Delete this role? This might affect users with this role.')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav th:if="${totalPages > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${currentPage == 0 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/roles(page=${currentPage - 1}, sort=${sort}, direction=${direction})}">Previous</a>
+            </li>
+            <li class="page-item" th:each="pageNum : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${pageNum == currentPage ? 'active' : ''}">
+                <a class="page-link" th:href="@{/admin/roles(page=${pageNum}, sort=${sort}, direction=${direction})}"
+                   th:text="${pageNum + 1}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1 ? 'disabled' : ''}">
+                <a class="page-link" th:href="@{/admin/roles(page=${currentPage + 1}, sort=${sort}, direction=${direction})}">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+    <a href="/" class="btn btn-link">Back</a>
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

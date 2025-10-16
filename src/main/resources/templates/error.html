@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head th:replace="fragments/header :: html_head"></head>
+<body>
+<div th:replace="fragments/nav :: nav"></div>
+<h1>Error Occurred!</h1>
+<b>[<span th:text="${status}">status</span>]
+    <span th:text="${error}">error</span>
+</b>
+<p th:text="${message}">message</p>
+
+
+<!--Failed URL: ${url}-->
+<!--Exception:  ${exception.message}-->
+<!--<c:forEach items="${exception.stackTrace}" var="ste">-->
+<!--    ${ste}-->
+<!--</c:forEach>-->
+<a href="/" class="btn btn-link">Back to Home</a>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
