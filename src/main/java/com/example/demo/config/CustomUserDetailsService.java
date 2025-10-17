@@ -17,7 +17,7 @@ public class CustomUserDetailsService implements UserDetailsService {
   @Override
   public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
     com.example.demo.model.User u = users.findByUsername(username)
-        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        .orElseThrow( ()->new UsernameNotFoundException("User not found") );
     Set<SimpleGrantedAuthority> authorities = u.getRoles().stream()
         .map(r -> new SimpleGrantedAuthority(r.getName()))
         .collect(Collectors.toSet());
