@@ -18,7 +18,9 @@ public class UserService {
   private final RoleRepository roles;
   private final PasswordEncoder encoder;
 
-  public List<User> list() { return users.findAll(); }
+  public List<User> list() {
+    return users.findAll();
+  }
 
   public User get(Long id) {
     return users.findById(id).orElseThrow(()->new RuntimeException("No data!"));

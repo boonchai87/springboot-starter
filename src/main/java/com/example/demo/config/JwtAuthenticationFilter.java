@@ -35,7 +35,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
             userDetails, null, userDetails.getAuthorities());
         SecurityContextHolder.getContext().setAuthentication(authToken);
-      } catch (Exception ignored) {}
+      } catch (Exception ex) {
+        ex.printStackTrace();
+      }
     }
     chain.doFilter(req, res);
   }

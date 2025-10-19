@@ -30,4 +30,5 @@ public class AuthController {
     String token = jwt.generateToken(req.getUsername(), Map.of("roles", roles));
     return ResponseEntity.ok(new JwtResponse(token));
   }
+
 }

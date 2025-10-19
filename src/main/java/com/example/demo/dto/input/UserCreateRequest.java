@@ -1,6 +1,8 @@
 package com.example.demo.dto.input;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
@@ -20,7 +22,7 @@ public class UserCreateRequest {
     @Size(min = 6, max = 200)
     String password;
 
-    @NotBlank
+    @NotNull
     boolean enabled;
 
     Set<String> roles;

@@ -14,6 +14,14 @@ spring:
       hibernate.jdbc.time_zone: UTC
   thymeleaf:
     cache: false
+  mail:
+    host: smtp-relay.brevo.com
+    port: 587
+    username: ${BREVO_SMTP_USER:96ee2d001@smtp-brevo.com}
+    password: ${BREVO_SMTP_PASS:W1wLKU4YmCj2P0Ba}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
 server:
   port: 8080
 logging:
@@ -23,3 +31,8 @@ app:
   jwt:
     secret: ${JWT_SECRET:change-this-long-secret-sdfasdfsdf-dfasdfsdf}
     expirationMinutes: 120
+r2:
+  endpoint: ${R2_ENDPOINT:https://95434d8df2f4569cdcb4206fb286860a.r2.cloudflarestorage.com}
+  accessKey: ${R2_ACCESS_KEY:06810d7b0d264c8dbbf223ce45397806}
+  secretKey: ${R2_SECRET_KEY:4fca73c6eed5addc9254eab93d67e4c26d2b8edc3917d543ca0352f4a9b85680}
+  bucket: ${R2_BUCKET:test-bucket}
